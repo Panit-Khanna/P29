@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="fun()">Save Data</button>
+    <button onclick="nofun()">Start Begin Dsplay</button>
+    <div>JSON Text: <span id="json-text"></span></div>
+    <div>Sport: <span id="loaded-item"></span></div>
+    <div>Teams: <span id="loaded-price"></span></div>
+    <div>Status: <span id="status"></span></div>
+    <div>Result: <span id="result"></span></div>
+    <script>
+        let order = {
+            sport: "football",
+            teams: "Bullbog and The Scrubbers"
+        }
+        function fun() {
+            let jsonText = JSON.stringify(order);
+            let loadedOrder = JSON.parse(jsonText);
+            document.getElementById("json-text").innerHTML = jsonText
+            document.getElementById("loaded-item").innerHTML = loadedOrder.sport;
+            document.getElementById("loaded-price").innerHTML = loadedOrder.teams;
+        }
+        function delay(min) {
+            return new Promise(function (resolve) {
+                setTimeout(resolve, min)
+            });
+        }
+
+        async function nofun() {
+            document.getElementById("result").innerHTML = "";
+
+            document.getElementById("status").innerHTML = "Start Match";
+            setTimeout(function () {
+                document.getElementById("status").innerHTML = "Halftime";
+            }, 27000);
+
+            await delay(27000);
+            document.getElementById("status").innerHTML = "Game over";
+            await delay(1);
+            document.getElementById("result").innerHTML = "Scrubbers win!";
+        }
+    </script>
+</body>
+
+</html>
